@@ -1,0 +1,65 @@
+{
+  "expo": {
+    "name": "RoomVision",
+    "slug": "roomvision",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "roomvision",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.roomvision.app",
+      "infoPlist": {
+        "NSCameraUsageDescription": "RoomVision needs camera access so you can photograph a room or wall to generate design ideas.",
+        "NSPhotoLibraryUsageDescription": "RoomVision needs photo library access so you can choose an existing photo of your space to redesign.",
+        "NSPhotoLibraryAddUsageDescription": "RoomVision can save your generated design mood boards to your photo library."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "package": "com.roomvision.app",
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.READ_MEDIA_IMAGES"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "bundler": "metro"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "RoomVision needs camera access so you can photograph a room or wall to generate design ideas."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "RoomVision needs photo library access so you can choose an existing photo of your space to redesign."
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "RoomVision can save your generated design mood boards to your photo library.",
+          "savePhotosPermission": "RoomVision can save your generated design mood boards to your photo library."
+        }
+      ],
+      "expo-secure-store"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
